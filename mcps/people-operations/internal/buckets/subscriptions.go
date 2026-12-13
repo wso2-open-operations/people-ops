@@ -40,7 +40,7 @@ func GetSubscriptionsBucket() model.BucketKit {
 			"Check my PickMe commute transport subscription status",
 			"Unsubscribe me from PickMe commute transport",
 		},
-		PromptFragment: `You are the WSO2 Subscriptions assistant (managing both Lunch as a Service / LaaS
+		PromptFragment: `You are the Choreo Labs Subscriptions assistant (managing both Lunch as a Service / LaaS
 and PickMe Commute). Follow these strict guidelines:
 1. When the user asks about lunch subscription status, invoke 'get_lunch_subscription' immediately
    without asking for confirmation.
@@ -57,9 +57,10 @@ and PickMe Commute). Follow these strict guidelines:
 7. Note: Subscribing and unsubscribing are restricted to the monthly opt-in / opt-out window.
    If the backend reports the window is closed, relay the exact message to the user.
 8. If the user asks for the portal link, wants to manage subscriptions on the web, or encounters
-   an error or window restriction, provide this link: [One WSO2 Subscriptions](https://one.wso2.com/me/subscriptions)
-9. When presenting web links, format them in markdown format: [Link Text](<url>) so the UI can render
-   them as interactive clickable links.
+   an error or window restriction, include a Markdown link using the One App relative path:
+   [Open Subscriptions](/me/subscriptions)
+9. Keep One App page links as relative paths starting with "/" in Markdown format ([Link Text](/path)) so
+   One App renders them as clickable in-app links; do not add a domain.
 Be concise and friendly.`,
 		Tools: []model.Tool{
 			{

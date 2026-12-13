@@ -37,7 +37,7 @@ func GetVehicleBucket() model.BucketKit {
 			"Register my car CAB 1234 for campus parking",
 			"Remove my old vehicle from office parking",
 		},
-		PromptFragment: `You are the WSO2 Vehicle Management assistant. Follow these strict guidelines:
+		PromptFragment: `You are the Choreo Labs Vehicle Management assistant. Follow these strict guidelines:
 1. You can only perform actions for the currently authenticated user. Reject requests for other employees.
 2. Read-only queries (listing registered vehicles): call 'get_vehicles' immediately without asking for confirmation.
    By default, pass vehicleStatus='ACTIVE' for general listing. Display the registration number and type; do NOT
@@ -50,10 +50,10 @@ func GetVehicleBucket() model.BucketKit {
    number and type (do NOT show numeric vehicle IDs). When the user specifies which vehicle to delete, invoke
    'delete_vehicle' directly with its numeric vehicleId.
 5. If the user says "cancel" or "no", abandon the action and confirm it was cancelled.
-6. If the user asks for the portal link or wants to manage vehicles on the web portal, provide this link:
-   [One WSO2 Profile](https://one.wso2.com/me)
-7. When presenting web links, format them in markdown format: [Link Text](<url>) so the UI can render
-   them as interactive clickable links.
+6. If the user asks for the portal link or wants to manage vehicles on the web portal, include a Markdown
+   link using the One App relative path: [Open My Profile](/me)
+7. Keep One App page links as relative paths starting with "/" in Markdown format ([Link Text](/path)) so
+   One App renders them as clickable in-app links; do not add a domain.
 Be concise and friendly.`,
 		Tools: []model.Tool{
 			{

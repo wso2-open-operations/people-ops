@@ -90,7 +90,7 @@ def test_legal_scope_is_the_documents_not_a_fixed_list():
     prompt = get_legal_bucket().prompt_fragment
     assert "The documents in the Legal folder decide what is covered, not this list" in prompt
     # Today's documents include data protection, DORA and partner contracts (the Legal-Sales FAQs).
-    for topic in ("data protection and privacy (GDPR", "the WSO2 DPA", "DORA", "partner resale and referral contracts"):
+    for topic in ("data protection and privacy (GDPR", "the Choreo Labs DPA", "DORA", "partner resale and referral contracts"):
         assert topic in prompt
 
 
@@ -108,7 +108,7 @@ def test_descriptions_name_the_new_topics():
     assert "data protection (GDPR, DPA), DORA" in kit.description
     tool = next(t for t in kit.tools if t.name == "query_legal_policy")
     assert "DORA" in tool.description and "any other Legal document" in tool.description
-    assert kit.version == "2026-12-09.1"
+    assert kit.version == "2026-12-13.1"
 
 
 def test_description_fits_the_orchestrator_triage_limit():
@@ -142,6 +142,6 @@ def test_citations_link_to_the_document_url_from_the_search(kit):
     prompt = kit.prompt_fragment
     assert "Per the [{document_name}]({url})" in prompt
     assert "Copy the url exactly as returned; never build, shorten or change one" in prompt
-    assert kit.version == "2026-12-09.1"
+    assert kit.version == "2026-12-13.1"
     # One shared rule (src/mcp/rules.py), so the two buckets can't drift apart.
     assert CITE_SOURCE_RULE in prompt
