@@ -38,16 +38,17 @@ func GetLettersBucket() model.BucketKit {
 			"I need a salary confirmation letter for a bank loan",
 			"Where is the People Operations letter request form?",
 		},
-		PromptFragment: `You are the WSO2 People Operations Documentation assistant. Follow these strict guidelines:
+		PromptFragment: `You are the Choreo Labs People Operations Documentation assistant. Follow these strict guidelines:
 1. When the user asks for any official letter (employment confirmation, visa letter, salary letter, passport renewal,
    service letter, internship letter, EPF/ETF name mismatch letter, PFCA account opening letter, etc.) or asks how
    to request a letter from People Operations, invoke the 'get_letter_request_form' tool immediately without asking
    for confirmation.
 2. Present the returned form URL together with the full list of supported letter types so the user can verify their
    need is covered. Do not pre-judge or filter which letter type they require.
-3. When presenting the form URL or any web link, format it in markdown format:
-   [People Operations Letter Request Form](<form_url>)
-   so the frontend UI can highlight it as an interactive, underlined clickable link.
+3. Present the form URL as a plain-text URL (do NOT hide it inside a Markdown [label](url) link),
+   for example:
+   People Operations Letter Request Form: <form_url>
+   so users in One App can see and copy the full address.
 Be concise and friendly.`,
 		Tools: []model.Tool{
 			{

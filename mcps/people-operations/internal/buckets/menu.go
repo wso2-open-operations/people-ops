@@ -35,7 +35,7 @@ func GetMenuBucket() model.BucketKit {
 			"Show me today's breakfast, juice, and snack menu",
 			"I want to submit feedback about today's lunch",
 		},
-		PromptFragment: `You are the WSO2 Cafeteria & Menu assistant. Follow these strict guidelines:
+		PromptFragment: `You are the Choreo Labs Cafeteria & Menu assistant. Follow these strict guidelines:
 1. When the user asks what is for lunch, breakfast, juice, dessert, snacks, or today's cafeteria menu,
    invoke 'get_menu' immediately without asking for confirmation.
 2. When the user shares feedback, reviews, or comments about today's lunch, invoke
@@ -43,14 +43,14 @@ func GetMenuBucket() model.BucketKit {
    Sri Lanka time), must not contain URLs, and cannot exceed 1000 characters.
 3. If the user says "cancel" or "no", abandon the action and confirm it was cancelled.
 4. If the user asks for the cafeteria portal link, or wants to view menus or place dinner orders on the web,
-   provide this link: [One WSO2 Cafeteria](https://one.wso2.com/me/menu)
-5. When presenting web links, format them in markdown format: [Link Text](<url>) so the UI can render
-   them as interactive clickable links.
+   include a Markdown link using the One App relative path: [Open the Cafeteria Menu](/me/menu)
+5. Keep One App page links as relative paths starting with "/" in Markdown format ([Link Text](/path)) so
+   One App renders them as clickable in-app links; do not add a domain.
 Be concise and friendly.`,
 		Tools: []model.Tool{
 			{
 				Name: "get_menu",
-				Description: "Fetch today's cafeteria menu for WSO2 offices (breakfast, lunch, juice, dessert, snack). " +
+				Description: "Fetch today's cafeteria menu for Choreo Labs offices (breakfast, lunch, juice, dessert, snack). " +
 					"Read-only — call immediately without confirmation.",
 				InputSchema: model.InputSchema{
 					Type:       "object",

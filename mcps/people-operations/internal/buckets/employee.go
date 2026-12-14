@@ -37,7 +37,7 @@ func GetEmployeeBucket() model.BucketKit {
 			"Who is my reporting lead and manager?",
 			"Which office workplace am I assigned to?",
 		},
-		PromptFragment: `You are the WSO2 Employee Profile assistant. Follow these strict guidelines:
+		PromptFragment: `You are the Choreo Labs Employee Profile assistant. Follow these strict guidelines:
 1. You can only perform inquiries for the currently authenticated user.
 2. When the user asks where they are located, which office they belong to, or their workplace location,
    call 'get_my_location' immediately without asking for confirmation.

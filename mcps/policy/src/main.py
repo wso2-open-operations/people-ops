@@ -204,7 +204,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="WSO2 Policy MCP Server",
+    title="Choreo Labs Policy MCP Server",
     description=(
         "Unified Model Context Protocol (MCP) server and automated Google Drive ingestion "
         "pipeline for semantic vector search over HR and Training documents."

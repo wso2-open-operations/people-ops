@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: People Operations MCP Server
   version: 1.0.0
-  description: Domain Model Context Protocol (MCP) server for WSO2 People Operations tools.
+  description: Domain Model Context Protocol (MCP) server for Choreo Labs People Operations tools.
 paths:
   /health:
     get:
